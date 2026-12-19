@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171511">
+  <title>SafeClick — Digital Security</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="ambient ambient-three"></div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar glass">
+
+    <a class="brand" href="#home">
+      <span class="brand-mark">S</span>
+      <span>Safe<span class="gold">Click.</span></span>
+    </a>
+
+    <div class="nav-caption">WORKSPACE</div>
+
+    <nav class="navigation">
+      <button class="nav-item active" data-target="home">
+        <span>⌕</span> Scan
+      </button>
+
+      <button class="nav-item" data-target="report">
+        <span>◈</span> Dashboard
+      </button>
+
+      <button class="nav-item" data-target="history">
+        <span>◷</span> History
+      </button>
+
+      <button class="nav-item" data-target="learn">
+        <span>◇</span> Learn
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="privacy-card">
+        <span class="online-dot"></span>
+        <div>
+          <strong>Privacy first</strong>
+          <small>Analyse with care.</small>
+        </div>
+      </div>
+
+      <div class="sidebar-motto">
+        THINK BEFORE YOU CLICK
+      </div>
+
+    </div>
+  </aside>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <header class="topbar">
+
+      <div class="mobile-brand">
+        Safe<span class="gold">Click.</span>
+      </div>
+
+      <div class="topbar-right">
+
+        <span class="online-status">
+          <i></i> Security assistant online
+        </span>
+
+        <div class="avatar">SC</div>
+
+      </div>
+    </header>
+
+
+    <!-- HOME / CHAT SCREEN -->
+    <section id="home" class="page active">
+
+      <div class="welcome-row">
+
+        <div>
+          <div class="eyebrow">
+            YOUR DIGITAL SECURITY SPACE
+          </div>
+
+          <h1>
+            Good to see you.<br>
+            Let's stay <span class="gold">safe online.</span>
+          </h1>
+
+          <p class="welcome-sub">
+            Ask SafeClick to check a suspicious message or website.
+          </p>
+        </div>
+
+        <div class="welcome-orb">
+          <span>✧</span>
+        </div>
+
+      </div>
+
+
+      <!-- CHAT CARD -->
+      <section class="chat-card glass">
+
+        <div class="chat-top">
+
+          <div class="assistant">
+
+            <div class="assistant-avatar">✧</div>
+
+            <div>
+              <strong>SafeClick Assistant</strong>
+              <small>AI-assisted security analysis</small>
+            </div>
+
+          </div>
+
+          <span class="private-label">
+            <i></i> Private by design
+          </span>
+
+        </div>
+
+
+        <!-- ASSISTANT MESSAGE -->
+        <div class="chat-message">
+
+          <div class="assistant-avatar small">✧</div>
+
+          <div class="message-bubble">
+            Hello! I'm your SafeClick assistant. Paste a suspicious
+            message or website link below. I'll check for warning
+            signs and explain what you should do next.
+          </div>
+
+        </div>
+
+
+        <!-- SINGLE INPUT COMPOSER -->
+        <div class="composer">
+
+          <textarea
+            id="message-input"
+            maxlength="10000"
+            rows="5"
+            placeholder="Paste a suspicious SMS, email, WhatsApp message or website link here... You can include both text and links."
+          ></textarea>
+
+          <div class="composer-divider"></div>
+
+          <div class="composer-bottom">
+
+            <span class="ai-status">
+              AI analysis enabled
+            </span>
+
+            <button
+              class="gold-button"
+              id="scan-button"
+              type="button"
+            >
+              Analyse safely <span>↗</span>
+            </button>
+
+          </div>
+
+        </div>
+
+        <div
+          class="error-message"
+          id="error-message"
+          hidden
+        ></div>
+
+        <div class="composer-hint">
+          Avoid submitting passwords, OTPs or payment information.
+        </div>
+
+      </section>
+
+
+      <!-- TRUST FEATURES -->
+      <div class="trust-strip">
+
+        <div>
+          <span>◉</span>
+          <strong>Careful checks</strong>
+          <small>URLs aren't opened</small>
+        </div>
+
+        <div>
+          <span>⌁</span>
+          <strong>Clear explanations</strong>
+          <small>Understand the warning signs</small>
+        </div>
+
+        <div>
+          <span>✧</span>
+          <strong>AI-assisted</strong>
+          <small>Context-aware analysis</small>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- RESULT DASHBOARD -->
+    <section id="report" class="page">
+
+      <div class="page-title-row">
+
+        <div>
+          <div class="eyebrow">SECURITY OVERVIEW</div>
+
+          <h1>
+            Scan <span class="gold">dashboard.</span>
+          </h1>
+
+          <p>
+            Your complete security analysis, in one place.
+          </p>
+        </div>
+
+        <button class="outline-button" id="new-scan-button">
+          ＋ New scan
+        </button>
+
+      </div>
+
+
+      <!-- STATISTICS -->
+      <div class="stats-grid">
+
+        <article class="glass stat-card">
+          <span class="stat-label">RISK SCORE</span>
+          <strong id="stat-score">0<span>/100</span></strong>
+          <small>Overall assessed risk</small>
+        </article>
+
+        <article class="glass stat-card">
+          <span class="stat-label">THREAT LEVEL</span>
+          <strong id="stat-level">LOW</strong>
+          <small>Security classification</small>
+        </article>
+
+        <article class="glass stat-card">
+          <span class="stat-label">WARNING SIGNS</span>
+          <strong id="stat-signals">0</strong>
+          <small>Detected indicators</small>
+        </article>
+
+        <article class="glass stat-card">
+          <span class="stat-label">AI CONFIDENCE</span>
+          <strong id="stat-confidence">N/A</strong>
+          <small>Model assessment</small>
+        </article>
+
+      </div>
+
+
+      <!-- MAIN DASHBOARD CHARTS -->
+      <div class="dashboard-grid">
+
+        <article class="glass panel score-panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <h2>Threat assessment</h2>
+              <p>Overall risk evaluation</p>
+            </div>
+
+            <span class="risk-badge" id="risk-badge">
+              LOW RISK
+            </span>
+
+          </div>
+
+          <div class="score-content">
+
+            <div class="score-ring" id="score-ring">
+
+              <div>
+                <strong id="score-value">0</strong>
+                <small>RISK SCORE</small>
+              </div>
+
+            </div>
+
+            <div class="score-description">
+
+              <h3 id="result-title">
+                Analysis complete
+              </h3>
+
+              <p id="result-summary">
+                Your analysis summary will appear here.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="score-bottom">
+            <span id="ai-result-label">Security checks</span>
+            <span id="indicator-count">0 indicators</span>
+          </div>
+
+        </article>
+
+
+        <article class="glass panel chart-panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <h2>Risk distribution</h2>
+              <p>Score across risk levels</p>
+            </div>
+
+            <span class="chart-icon">◒</span>
+
+          </div>
+
+          <div class="risk-chart">
+
+            <div class="donut" id="risk-donut">
+
+              <div>
+                <strong id="donut-score">0</strong>
+                <small>RISK</small>
+              </div>
+
+            </div>
+
+            <div class="chart-legend">
+
+              <div>
+                <i class="legend-low"></i>
+                Low
+                <b id="legend-low">0</b>
+              </div>
+
+              <div>
+                <i class="legend-medium"></i>
+                Medium
+                <b id="legend-medium">0</b>
+              </div>
+
+              <div>
+                <i class="legend-high"></i>
+                High
+                <b id="legend-high">0</b>
+              </div>
+
+              <div>
+                <i class="legend-critical"></i>
+                Critical
+                <b id="legend-critical">0</b>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="chart-footnote">
+            This chart represents the current scan's risk score.
+          </div>
+
+        </article>
+
+      </div>
+
+
+      <!-- FINDINGS AND RECOMMENDATIONS -->
+      <div class="dashboard-grid lower-grid">
+
+        <article class="glass panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <h2>Why this score?</h2>
+              <p>Detected warning signs and evidence</p>
+            </div>
+
+            <span class="panel-symbol">⌁</span>
+
+          </div>
+
+          <div id="findings-list" class="findings-list">
+            <div class="empty-state">
+              No findings available.
+            </div>
+          </div>
+
+        </article>
+
+
+        <article class="glass panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <h2>Flagged keywords</h2>
+              <p>Terms associated with detected signals</p>
+            </div>
+
+            <span class="panel-symbol">✳</span>
+
+          </div>
+
+          <div id="keywords-list" class="keyword-list">
+            <span class="empty-state">
+              No keywords flagged.
+            </span>
+          </div>
+
+          <div class="keyword-note">
+            Keywords are extracted from the evidence returned by the analysis engine.
+          </div>
+
+        </article>
+
+
+        <article class="glass panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <h2>Recommended actions</h2>
+              <p>What to do next</p>
+            </div>
+
+            <span class="panel-symbol">✓</span>
+
+          </div>
+
+          <ul id="recommendations-list" class="recommendations-list">
+          </ul>
+
+        </article>
+
+
+        <article class="glass panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <h2>Analysis details</h2>
+              <p>How this scan was processed</p>
+            </div>
+
+          </div>
+
+          <div class="detail-line">
+            <span>Threat category</span>
+            <strong id="threat-category">Unknown</strong>
+          </div>
+
+          <div class="detail-line">
+            <span>Analysis method</span>
+            <strong id="analysis-method">Security checks</strong>
+          </div>
+
+          <div class="detail-line">
+            <span>Detector version</span>
+            <strong id="detector-version">—</strong>
+          </div>
+
+        </article>
+
+      </div>
+
+
+      <!-- AI EXPLANATION -->
+      <article class="glass ai-panel" id="ai-explanation" hidden>
+
+        <div class="panel-heading">
+
+          <div>
+            <h2>AI security explanation</h2>
+            <p>Contextual interpretation of your submission</p>
+          </div>
+
+          <span class="private-label">
+            AI assessment
+          </span>
+
+        </div>
+
+        <p id="ai-summary"></p>
+
+        <small id="ai-meta"></small>
+
+      </article>
+
+
+      <div class="result-disclaimer">
+
+        <span>
+          SafeClick is an educational security aid, not a guaranteed security verdict.
+        </span>
+
+        <button id="copy-result" class="text-button">
+          Copy scan summary
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- HISTORY -->
+    <section id="history" class="page">
+
+      <div class="page-title-row">
+
+        <div>
+          <div class="eyebrow">YOUR RECENT ACTIVITY</div>
+
+          <h1>
+            Scan <span class="gold">history.</span>
+          </h1>
+
+          <p>
+            Recent scans stored in this browser.
+          </p>
+        </div>
+
+        <button class="outline-button" id="clear-history">
+          Clear history
+        </button>
+
+      </div>
+
+      <div class="glass panel history-panel" id="history-list">
+        No scans yet.
+      </div>
+
+      <div class="dashboard-grid history-charts">
+
+        <article class="glass panel">
+          <h2>Threat distribution</h2>
+          <div id="history-pie" class="history-pie">
+            No data
+          </div>
+        </article>
+
+        <article class="glass panel">
+          <h2>Risk overview</h2>
+          <div id="history-bars"></div>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- LEARN -->
+    <section id="learn" class="page">
+
+      <div class="page-title-row">
+
+        <div>
+          <div class="eyebrow">STAY A STEP AHEAD</div>
+
+          <h1>
+            Learn to spot <span class="gold">the signs.</span>
+          </h1>
+
+          <p>
+            Simple habits for safer digital experiences.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="learn-grid">
+
+        <article class="glass panel learn-card">
+
+          <span>01</span>
+
+          <h2>Phishing messages</h2>
+
+          <p>
+            Scammers imitate banks, delivery companies and familiar services to make you reveal information or click a link.
+          </p>
+
+          <ul>
+            <li>Watch for urgent threats or unexpected rewards.</li>
+            <li>Check the sender and actual website domain.</li>
+            <li>Never share OTPs, PINs or passwords.</li>
+          </ul>
+
+        </article>
+
+
+        <article class="glass panel learn-card">
+
+          <span>02</span>
+
+          <h2>Digital arrest scams</h2>
+
+          <p>
+            Fraudsters impersonate police or government officials and use fear to demand money or secrecy.
+          </p>
+
+          <ul>
+            <li>Do not transfer money for supposed verification.</li>
+            <li>End suspicious calls and verify independently.</li>
+          </ul>
+
+        </article>
+
+
+        <article class="glass panel learn-card">
+
+          <span>03</span>
+
+          <h2>Fake apps and downloads</h2>
+
+          <p>
+            Fraudulent apps may be shared through messages or unofficial download pages.
+          </p>
+
+          <ul>
+            <li>Install apps from official app stores.</li>
+            <li>Be cautious with APK files sent by strangers.</li>
+          </ul>
+
+        </article>
+
+
+        <article class="glass panel learn-card">
+
+          <span>04</span>
+
+          <h2>Suspicious links</h2>
+
+          <p>
+            A link can imitate a familiar brand while sending you to a completely different domain.
+          </p>
+
+          <ul>
+            <li>Look for misspellings and extra words in domains.</li>
+            <li>HTTPS alone does not prove a site is trustworthy.</li>
+          </ul>
+
+        </article>
+
+      </div>
+
+
+      <div class="report-banner glass">
+
+        <strong>Think you've been scammed?</strong>
+
+        <p>
+          In India, call 1930 promptly or report at cybercrime.gov.in.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      <span>
+        SafeClick · Digital awareness, made clearer.
+      </span>
+
+      <span>
+        Never share an OTP, PIN or password.
+      </span>
+
+    </footer>
+
+  </main>
+
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+<script src="/assets/app.js"></script>
+
+</body>
+</html>

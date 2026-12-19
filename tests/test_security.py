@@ -27,6 +27,7 @@ _AI_ENV = {
     "ENABLE_LLM": "true",
     "LLM_BASE_URL": "https://api.example.com/v1",
     "LLM_MODEL": "test-model",
+    "LLM_API_KEY": "test-api-key",
 }
 
 

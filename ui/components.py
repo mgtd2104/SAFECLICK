@@ -1,101 +1,139 @@
-"""Reusable result components for the SafeClick UI.
 
-These render functions keep score badges, indicator cards, and advice
-consistent across pages. They only display data returned by the backend (or
-the Stage 2 mock) and never compute risk themselves.
-"""
-
-from __future__ import annotations
+"""Reusable visual components for SafeClick."""
 
 from typing import Any
-
 import streamlit as st
 
 from theme import style_for
 
 
 def score_card(result: dict[str, Any]) -> None:
-    """Show the score, category badge, and plain-language interpretation."""
+    """Display the overall risk score."""
+
     style = style_for(result.get("category", "low"))
     score = int(result.get("score", 0))
+
     with st.container(border=True):
-        score_col, info_col = st.columns([1, 3], vertical_alignment="center")
-        score_col.metric("Risk score", f"{score}/100", border=False)
+
+        score_col, info_col = st.columns([1, 2.5], vertical_alignment="center")
+
+        with score_col:
+            st.metric("RISK SCORE", f"{score}/100")
+
         with info_col:
             st.badge(
-                f"{style['label']} risk",
+                f"{style['label']} Risk",
                 icon=style["icon"],
-                color=style["color"],
+                color=style["color"]
             )
+
             st.markdown(style["message"])
-            st.caption("A low score is not proof that the content is safe.")
+
+            st.caption(
+                "A low score does not guarantee that content is safe."
+            )
 
 
 def indicator_card(indicator: dict[str, Any]) -> None:
-    """Show one indicator: what was found, its family, and its contribution."""
+    """Display an individual threat indicator."""
+
     with st.container(border=True):
-        st.markdown(
-            f"**{indicator.get('title', 'Indicator')}** "
-            f":gray-badge[{indicator.get('family', 'unknown')}] "
-            f"+{indicator.get('contribution', 0)}"
-        )
+
+        title_col, score_col = st.columns([4, 1])
+
+        with title_col:
+            st.markdown(
+                f"**{indicator.get('title', 'Security Indicator')}**"
+            )
+
+            st.caption(
+                f"Category: {indicator.get('family', 'Unknown')}"
+            )
+
+        with score_col:
+            st.markdown(
+                f"**+{indicator.get('contribution', 0)}**"
+            )
+
         if indicator.get("evidence"):
-            st.markdown(indicator["evidence"])
+            st.markdown(
+                f"**Evidence:** {indicator['evidence']}"
+            )
+
         if indicator.get("explanation"):
             st.caption(indicator["explanation"])
 
 
 def recommendations_list(recommendations: list[str]) -> None:
-    """Show prioritized safe-action advice as a list."""
+    """Display recommended security actions."""
+
     if not recommendations:
         st.caption("No specific actions were returned.")
         return
+
     for item in recommendations:
-        st.markdown(f"- {item}")
+        with st.container(border=True):
+            st.markdown(f"🛡️ {item}")
 
 
 def render_analysis_inline(result: dict[str, Any]) -> None:
-    """Render a full analysis result inline inside a chat bubble."""
+    """Render the complete analysis."""
+
+    st.markdown(
+        '<div class="result-heading">◈ Security Assessment</div>',
+        unsafe_allow_html=True
+    )
+
     score_card(result)
 
-    st.markdown("**Why this score**")
+    st.markdown(
+        '<div class="result-heading">⌁ Threat Indicators</div>',
+        unsafe_allow_html=True
+    )
+
     indicators = result.get("indicators") or []
+
     if indicators:
         for indicator in indicators:
             indicator_card(indicator)
     else:
-        st.info("No individual risk indicators were detected.", icon=":material/info:")
+        st.info(
+            "No individual risk indicators were detected.",
+            icon=":material/info:"
+        )
 
-    st.markdown("**What to do next**")
-    recommendations_list(result.get("recommendations") or [])
+    st.markdown(
+        '<div class="result-heading">✦ Recommended Actions</div>',
+        unsafe_allow_html=True
+    )
+
+    recommendations_list(
+        result.get("recommendations") or []
+    )
 
     metadata = result.get("metadata") or {}
-    st.caption(
-        f"Detector: {metadata.get('detector_version', 'unknown')} · "
-        f"External check used: {'yes' if metadata.get('external_check_used') else 'no'}"
-    )
+
+    st.divider()
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.caption(
+            f"Detector: {metadata.get('detector_version', 'unknown')}"
+        )
+
+    with col2:
+        st.caption(
+            "External check: "
+            + (
+                "Yes"
+                if metadata.get("external_check_used")
+                else "No"
+            )
+        )
 
 
 def result_panel(result: dict[str, Any]) -> None:
-    """Render a full analysis result: score, indicators, advice, metadata.
+    """Render a full analysis result panel."""
 
-    Kept for backward compatibility with the Learn page or other uses.
-    """
-    score_card(result)
-
-    st.subheader("Why this score")
-    indicators = result.get("indicators") or []
-    if indicators:
-        for indicator in indicators:
-            indicator_card(indicator)
-    else:
-        st.info("No individual risk indicators were detected.", icon=":material/info:")
-
-    st.subheader("What to do next")
-    recommendations_list(result.get("recommendations") or [])
-
-    metadata = result.get("metadata") or {}
-    st.caption(
-        f"Detector: {metadata.get('detector_version', 'unknown')} · "
-        f"External check used: {'yes' if metadata.get('external_check_used') else 'no'}"
-    )
+    render_analysis_inline(result)

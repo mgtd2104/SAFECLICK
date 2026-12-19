@@ -1,12 +1,23 @@
-# Secrets and local configuration
+# Secrets
 .env
-private/
+.env.*
+!.env.example
+*.pem
+*.key
 
 # Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
-
-# Tooling
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Vercel / tooling
+.vercel/
+node_modules/
+.DS_Store
+
+# Local exports
+*.log
