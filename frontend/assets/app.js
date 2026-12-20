@@ -4,6 +4,9 @@
 
     const HISTORY_KEY = "safeclick.scanHistory.v2";
 
+    // Render backend API
+    const API_BASE_URL = "https://safeclick-8p29.onrender.com";
+
     const colors = {
         low: "#9bc8a8",
         medium: "#e7c17e",
@@ -86,6 +89,7 @@
     }
 
     // ANALYSE MESSAGE OR LINK
+
     $("scan-button").addEventListener("click", scan);
 
     async function scan() {
@@ -114,28 +118,33 @@
         button.textContent = "Analysing securely...";
 
         try {
-            const response = await fetch("/api/analyze", {
-                method: "POST",
+            // Send request directly to Render backend.
+            const response = await fetch(
+                `${API_BASE_URL}/api/analyze`,
+                {
+                    method: "POST",
 
-                headers: {
-                    "Content-Type": "application/json"
-                },
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
 
-                body: JSON.stringify({
-                    text: text,
-                    url: url,
+                    body: JSON.stringify({
+                        text: text,
+                        url: url,
 
-                    options: {
-                        use_ai: true
-                    }
-                })
-            });
+                        options: {
+                            use_ai: true
+                        }
+                    })
+                }
+            );
 
             const data = await response.json().catch(() => ({}));
 
             if (!response.ok) {
                 throw new Error(
                     data?.error?.message ||
+                    data?.detail ||
                     "Analysis failed. Please try again."
                 );
             }
@@ -156,6 +165,8 @@
             showPage("report");
 
         } catch (error) {
+            console.error("SafeClick analysis error:", error);
+
             showError(
                 error.message ||
                 "Unable to connect to SafeClick."
@@ -169,6 +180,7 @@
     }
 
     // DISPLAY ANALYSIS
+
     function renderResult(result) {
         const score = Math.max(
             0,
@@ -246,6 +258,7 @@
             category === "critical" ? "●" : "—";
 
         // Findings
+
         const findings = [
             ...indicators.map(item => ({
                 title: item.title,
@@ -286,6 +299,7 @@
             : '<div class="empty-state">No specific warning indicators were found.</div>';
 
         // Flagged keywords from actual evidence
+
         const evidenceText = [
             ...indicators.map(x =>
                 `${x.title || ""} ${x.evidence || ""}`
@@ -313,17 +327,18 @@
         $("keywords-list").innerHTML = words.length
             ? words.map(word =>
                 `<span class="keyword">${escapeHTML(word)}</span>`
-              ).join("")
+            ).join("")
             : '<span class="empty-state">No keywords flagged.</span>';
 
         // Recommendations
+
         const recommendations = result.recommendations || [];
 
         $("recommendations-list").innerHTML =
             recommendations.length
                 ? recommendations.map(item =>
                     `<li>${escapeHTML(item)}</li>`
-                  ).join("")
+                ).join("")
                 : `
                     <li>Verify the sender independently.</li>
                     <li>Never share passwords, PINs or OTPs.</li>
@@ -351,6 +366,7 @@
     }
 
     // NEW SCAN
+
     $("new-scan-button").addEventListener("click", () => {
         $("message-input").value = "";
         $("error-message").hidden = true;
@@ -360,6 +376,7 @@
     });
 
     // COPY REPORT
+
     $("copy-result").addEventListener("click", async () => {
         if (!latestResult) return;
 
@@ -387,6 +404,7 @@
     });
 
     // SCAN HISTORY
+
     function renderHistory() {
         const items = getHistory();
 
@@ -487,7 +505,8 @@
         }
     });
 
-    // Subtle hover tilt
+    // SUBTLE HOVER TILT
+
     if (window.matchMedia("(pointer:fine)").matches) {
         document.querySelectorAll(".glass").forEach(card => {
             card.addEventListener("mousemove", event => {
