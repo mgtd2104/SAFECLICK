@@ -18,13 +18,18 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 FRONTEND_DIR = BASE_DIR / "frontend"
 
 DEFAULT_ALLOWED_ORIGINS = (
+    "https://safeclick-frontend.vercel.app,"
     "http://localhost:5500,"
     "http://127.0.0.1:5500"
 )
 
 
 def allowed_origins():
-    raw = os.environ.get("ALLOWED_ORIGINS", DEFAULT_ALLOWED_ORIGINS)
+    raw = os.environ.get(
+        "ALLOWED_ORIGINS",
+        DEFAULT_ALLOWED_ORIGINS
+    )
+
     return [
         origin.strip().rstrip("/")
         for origin in raw.split(",")
@@ -37,6 +42,7 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# Middleware
 app.middleware("http")(enforce_content_type)
 
 
@@ -61,7 +67,7 @@ app.add_middleware(
 
 register_error_handlers(app)
 
-# API endpoints
+# API routes
 app.include_router(router)
 
 
@@ -75,11 +81,14 @@ async def health():
     }
 
 
-# Serve the frontend from the same application origin.
-# Keep this mount LAST so it does not intercept API requests.
+# Serve frontend files.
+# Keep this mount LAST so it does not intercept API routes.
 if FRONTEND_DIR.exists():
     app.mount(
         "/",
-        StaticFiles(directory=str(FRONTEND_DIR), html=True),
+        StaticFiles(
+            directory=str(FRONTEND_DIR),
+            html=True
+        ),
         name="frontend"
     )
