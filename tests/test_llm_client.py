@@ -162,3 +162,72 @@ def test_api_key_and_content_are_not_logged(configured, monkeypatch, caplog):
         llm_client.assist("super secret scam text", "", consent=True)
     assert _API_KEY not in caplog.text
     assert "super secret scam text" not in caplog.text
+
+
+# --- Diagnostic logging paths (failures must be logged, secrets must not) ---
+
+
+def choice_body(content: object) -> bytes:
+    return json.dumps({"choices": [{"message": {"content": content}}]}).encode()
+
+
+def test_empty_content_logs_reason(configured, monkeypatch, caplog):
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: FakeResponse(choice_body("")))
+    with caplog.at_level(logging.WARNING):
+        outcome = llm_client.assist("secret scam text", "", consent=True)
+    assert (outcome.used, outcome.assessment) == (True, None)
+    assert "no content" in caplog.text
+    assert "secret scam text" not in caplog.text
+
+
+def test_null_content_logs_reason(configured, monkeypatch, caplog):
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: FakeResponse(choice_body(None)))
+    with caplog.at_level(logging.WARNING):
+        outcome = llm_client.assist("x", "", consent=True)
+    assert (outcome.used, outcome.assessment) == (True, None)
+    assert "no content" in caplog.text
+
+
+def test_invalid_json_content_logs_reason(configured, monkeypatch, caplog):
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: FakeResponse(choice_body("not json")))
+    with caplog.at_level(logging.WARNING):
+        outcome = llm_client.assist("x", "", consent=True)
+    assert (outcome.used, outcome.assessment) == (True, None)
+    assert "not valid JSON" in caplog.text
+
+
+def test_validation_failure_logs_reason(configured, monkeypatch, caplog):
+    body = choice_body(json.dumps({"additional_risk": 999}))
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: FakeResponse(body))
+    with caplog.at_level(logging.WARNING):
+        outcome = llm_client.assist("x", "", consent=True)
+    assert (outcome.used, outcome.assessment) == (True, None)
+    assert "failed AiAssessment validation" in caplog.text
+
+
+def test_empty_response_body_logs_reason(configured, monkeypatch, caplog):
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: FakeResponse(b""))
+    with caplog.at_level(logging.WARNING):
+        outcome = llm_client.assist("x", "", consent=True)
+    assert (outcome.used, outcome.assessment) == (True, None)
+    assert "empty response body" in caplog.text
+
+
+def test_invalid_json_body_logs_reason(configured, monkeypatch, caplog):
+    monkeypatch.setattr(urllib.request, "urlopen", lambda *a, **k: FakeResponse(b"<html>gateway error</html>"))
+    with caplog.at_level(logging.WARNING):
+        outcome = llm_client.assist("x", "", consent=True)
+    assert (outcome.used, outcome.assessment) == (True, None)
+    assert "response body was not valid JSON" in caplog.text
+
+
+def test_request_failure_logs_exception_class_only(configured, monkeypatch, caplog):
+    def _fail(*args, **kwargs):
+        raise urllib.error.URLError("connection refused")
+
+    monkeypatch.setattr(urllib.request, "urlopen", _fail)
+    with caplog.at_level(logging.WARNING):
+        outcome = llm_client.assist("x", "", consent=True)
+    assert (outcome.used, outcome.assessment) == (True, None)
+    assert "URLError" in caplog.text
+    assert "connection refused" not in caplog.text

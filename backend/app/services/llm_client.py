@@ -8,6 +8,7 @@ its output is never treated as executable instructions or trusted fact.
 from __future__ import annotations
 
 import json
+import logging
 import urllib.error
 import urllib.request
 from typing import NamedTuple
@@ -16,6 +17,11 @@ from pydantic import ValidationError
 
 from backend.app.schemas import AiAssessment
 from backend.app.utils import config
+
+
+# Diagnostics only: we log the failure *reason*, never keys, headers, submitted
+# content, or raw model output.
+logger = logging.getLogger("safeclick.llm")
 
 
 _SYSTEM_PROMPT = """
@@ -249,18 +255,25 @@ def available() -> bool:
 
 def _parse(content: str) -> AiAssessment | None:
     # Reasoning models can return null/empty content; never let that raise.
-    if not isinstance(content, str):
+    if not isinstance(content, str) or not content.strip():
+        logger.warning("AI response contained no content")
+        return None
+
+    cleaned = content.strip()
+
+    if cleaned.startswith("```"):
+        cleaned = cleaned.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
+
+    try:
+        data = json.loads(cleaned)
+    except (ValueError, TypeError):
+        logger.warning("AI response was not valid JSON")
         return None
 
     try:
-        cleaned = content.strip()
-
-        if cleaned.startswith("```"):
-            cleaned = cleaned.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
-
-        return AiAssessment.model_validate_json(cleaned)
-
-    except (ValidationError, ValueError, TypeError):
+        return AiAssessment.model_validate(data)
+    except ValidationError:
+        logger.warning("AI response failed AiAssessment validation")
         return None
 
 
@@ -319,7 +332,17 @@ def assist(text: str, url: str, consent: bool) -> AiOutcome:
             request,
             timeout=settings.timeout
         ) as response:
-            payload = json.loads(response.read().decode("utf-8"))
+            body_text = response.read().decode("utf-8")
+
+        if not body_text.strip():
+            logger.warning("NVIDIA NIM returned an empty response body")
+            return AiOutcome(True, None, True)
+
+        try:
+            payload = json.loads(body_text)
+        except (ValueError, TypeError):
+            logger.warning("NVIDIA NIM response body was not valid JSON")
+            return AiOutcome(True, None, True)
 
         reply = payload["choices"][0]["message"]["content"]
 
@@ -336,5 +359,9 @@ def assist(text: str, url: str, consent: bool) -> AiOutcome:
         KeyError,
         IndexError,
         TypeError
-    ):
+    ) as exc:
+        logger.warning(
+            "NVIDIA NIM request failed: %s",
+            type(exc).__name__
+        )
         return AiOutcome(True, None, True)
