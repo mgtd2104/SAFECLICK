@@ -219,7 +219,7 @@ with phishing:
     with col1:
 
         checklist_card(
-            "Warning Signs",
+            "Warning signs",
             [
                 "Urgency or a deadline: act now, within 24 hours.",
                 "A generic greeting instead of your name.",
@@ -233,7 +233,7 @@ with phishing:
     with col2:
 
         checklist_card(
-            "What You Should Do",
+            "Do this instead",
             [
                 "Do not reply, click, or download anything from the message.",
                 "Contact the organisation using a number you look up yourself.",
@@ -264,7 +264,7 @@ with digital_arrest:
     with col1:
 
         checklist_card(
-            "Warning Signs",
+            "Warning signs",
             [
                 "A claim of a case, FIR, or warrant against you.",
                 "Pressure to stay on the call and to tell no one.",
@@ -277,7 +277,7 @@ with digital_arrest:
     with col2:
 
         checklist_card(
-            "What You Should Do",
+            "Do this instead",
             [
                 "End the contact: real agencies do not collect payments over a call or message.",
                 "Do not share Aadhaar, bank, card, or OTP details.",
@@ -307,7 +307,7 @@ with fake_apps:
     with col1:
 
         checklist_card(
-            "Warning Signs",
+            "Warning signs",
             [
                 "A direct download link to an app file instead of an official store listing.",
                 "Instructions to allow installs from unknown sources.",
@@ -320,7 +320,7 @@ with fake_apps:
     with col2:
 
         checklist_card(
-            "What You Should Do",
+            "Do this instead",
             [
                 "Install apps only from the official store, and check the developer name.",
                 "Ignore update prompts that arrive by message or link.",
@@ -350,7 +350,7 @@ with bad_urls:
     with col1:
 
         checklist_card(
-            "Warning Signs",
+            "Warning signs",
             [
                 "A domain that misspells or imitates a known brand.",
                 "A very short link that hides the real destination.",
@@ -364,7 +364,7 @@ with bad_urls:
     with col2:
 
         checklist_card(
-            "What You Should Do",
+            "Do this instead",
             [
                 "Reach the site through the official app, or type the address yourself.",
                 'Read the domain just before the first "/", not the whole address.',
@@ -423,17 +423,16 @@ with habits:
 st.markdown('<hr class="section-line">', unsafe_allow_html=True)
 
 st.markdown(
-    """
-    <div class="eyebrow">YOUR PERSONAL SECURITY CHECK</div>
+    '<div class="eyebrow">YOUR PERSONAL SECURITY CHECK</div>',
+    unsafe_allow_html=True
+)
 
-    <h2 style="margin-top:8px;">
-        Quick Checklist Before You Act
-    </h2>
+st.subheader("Quick checklist before you act")
 
-    <p style="color:#91a9bd;">
-        Take a moment to check these points before trusting a message or link.
-    </p>
-    """,
+st.markdown(
+    '<p style="color:#91a9bd;">'
+    'Take a moment to check these points before trusting a message or link.'
+    '</p>',
     unsafe_allow_html=True
 )
 
@@ -461,15 +460,11 @@ for i, question in enumerate(questions):
 st.markdown('<hr class="section-line">', unsafe_allow_html=True)
 
 st.markdown(
-    """
-    <div class="eyebrow">IMPORTANT INFORMATION</div>
-
-    <h2 style="margin-top:8px;">
-        SafeClick Limitations
-    </h2>
-    """,
+    '<div class="eyebrow">IMPORTANT INFORMATION</div>',
     unsafe_allow_html=True
 )
+
+st.subheader("SafeClick Limitations")
 
 with st.container(border=True):
 

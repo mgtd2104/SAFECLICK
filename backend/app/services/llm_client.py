@@ -248,6 +248,10 @@ def available() -> bool:
 
 
 def _parse(content: str) -> AiAssessment | None:
+    # Reasoning models can return null/empty content; never let that raise.
+    if not isinstance(content, str):
+        return None
+
     try:
         cleaned = content.strip()
 
@@ -281,7 +285,10 @@ def assist(text: str, url: str, consent: bool) -> AiOutcome:
         "model": settings.model,
         "temperature": 0,
         "max_tokens": 1400,
+        "stream": False,
         "response_format": {"type": "json_object"},
+        # Skip reasoning so its tokens do not consume max_tokens and empty content.
+        "chat_template_kwargs": {"enable_thinking": False},
         "messages": [
             {
                 "role": "system",

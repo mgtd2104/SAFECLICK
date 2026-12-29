@@ -62,26 +62,31 @@ header_left, header_right = st.columns(
 
 with header_left:
 
-    st.markdown(
-        """
-        <div style="display:flex; align-items:center; gap:15px;">
+    with st.container(key="home-hero"):
 
-            <div class="brand-icon">🛡️</div>
+        icon_col, title_col = st.columns(
+            [1, 9],
+            vertical_alignment="center"
+        )
 
-            <div>
-                <div class="hero-title">
-                    Safe<span>Click</span>
-                </div>
+        with icon_col:
 
-                <div class="hero-subtitle">
-                    Your intelligent shield against digital threats.
-                </div>
-            </div>
+            st.markdown(
+                '<div class="brand-icon">🛡️</div>',
+                unsafe_allow_html=True
+            )
 
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
+        with title_col:
+
+            # Real page title; styled via CSS to match the original hero.
+            st.title("SafeClick")
+
+            st.markdown(
+                '<div class="hero-subtitle">'
+                'Your intelligent shield against digital threats.'
+                '</div>',
+                unsafe_allow_html=True
+            )
 
 with header_right:
 

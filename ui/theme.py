@@ -235,9 +235,60 @@ div[data-testid="stAlert"] {
     margin: 18px 0 12px 0;
 }
 
+/* Risk badge (HTML replacement for st.badge, which needs Streamlit >= 1.45) */
+.risk-badge {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    border: 1px solid transparent;
+    margin-bottom: 6px;
+}
+
+.risk-badge.risk-green {
+    color: #00e5a0;
+    background: rgba(0, 229, 160, 0.10);
+    border-color: rgba(0, 229, 160, 0.35);
+}
+
+.risk-badge.risk-yellow {
+    color: #ffd34d;
+    background: rgba(255, 211, 77, 0.10);
+    border-color: rgba(255, 211, 77, 0.35);
+}
+
+.risk-badge.risk-orange {
+    color: #ff9f45;
+    background: rgba(255, 159, 69, 0.10);
+    border-color: rgba(255, 159, 69, 0.35);
+}
+
+.risk-badge.risk-red {
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.10);
+    border-color: rgba(255, 107, 107, 0.35);
+}
+
+/* Home hero title: real st.title styled to match the previous hero design */
+.st-key-home-hero h1 {
+    font-size: 43px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(90deg, #f1faff 42%, #00e5c3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
 /* Mobile */
 @media (max-width: 700px) {
-    .hero-title {
+    .hero-title,
+    .st-key-home-hero h1 {
         font-size: 34px;
     }
 

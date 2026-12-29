@@ -6,6 +6,9 @@ import streamlit as st
 
 from theme import style_for
 
+# Emoji equivalent of the theme's material icons, for the HTML risk badge.
+_BADGE_ICONS = {"green": "✅", "yellow": "⚠️", "orange": "⚠️", "red": "🚨"}
+
 
 def score_card(result: dict[str, Any]) -> None:
     """Display the overall risk score."""
@@ -21,10 +24,12 @@ def score_card(result: dict[str, Any]) -> None:
             st.metric("RISK SCORE", f"{score}/100")
 
         with info_col:
-            st.badge(
-                f"{style['label']} Risk",
-                icon=style["icon"],
-                color=style["color"]
+            # st.badge requires Streamlit >= 1.45; render an equivalent pill.
+            st.markdown(
+                f'<span class="risk-badge risk-{style["color"]}">'
+                f'{_BADGE_ICONS.get(style["color"], "")} {style["label"]} Risk'
+                f'</span>',
+                unsafe_allow_html=True,
             )
 
             st.markdown(style["message"])
