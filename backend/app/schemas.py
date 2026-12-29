@@ -5,7 +5,7 @@ from backend.app.utils.constants import MAX_TEXT_CHARS, MAX_URL_CHARS
 
 class AnalyzeOptions(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    use_ai: bool = False
+    use_ai: bool = True
 
 class AnalyzeRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
