@@ -352,6 +352,11 @@ def assist(text: str, url: str, consent: bool) -> AiOutcome:
             True
         )
 
+    except urllib.error.HTTPError as exc:
+        # Status code only; never the response body, headers, key, message or URL.
+        logger.warning("NVIDIA NIM returned HTTP status: %s", exc.code)
+        return AiOutcome(True, None, True)
+
     except (
         urllib.error.URLError,
         OSError,

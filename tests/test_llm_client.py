@@ -231,3 +231,21 @@ def test_request_failure_logs_exception_class_only(configured, monkeypatch, capl
     assert (outcome.used, outcome.assessment) == (True, None)
     assert "URLError" in caplog.text
     assert "connection refused" not in caplog.text
+
+
+def test_http_error_logs_status_only(configured, monkeypatch, caplog):
+    def _fail(*args, **kwargs):
+        raise urllib.error.HTTPError(
+            "https://api.example.com/v1", 400, "Bad Request", {}, None
+        )
+
+    monkeypatch.setattr(urllib.request, "urlopen", _fail)
+    with caplog.at_level(logging.WARNING):
+        outcome = llm_client.assist("secret scam text", "https://bad.example", consent=True)
+    assert (outcome.used, outcome.assessment) == (True, None)
+    assert "HTTP status: 400" in caplog.text
+    # Only the status code is logged - never headers, body, key, message or URL.
+    assert _API_KEY not in caplog.text
+    assert "Bad Request" not in caplog.text
+    assert "secret scam text" not in caplog.text
+    assert "api.example.com" not in caplog.text
